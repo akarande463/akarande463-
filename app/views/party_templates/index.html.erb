@@ -1,0 +1,53 @@
+<div class="card">
+  <header>
+    <h1>List of all parties</h1>
+  </header>
+
+  <ul>
+    <% @list_of_parties.each do |a_party| %>
+      <li>
+        <a href="/parties/<%= a_party.id %>">
+          Party #<%= a_party.id %>: <%= a_party.name %> (<%= a_party.party_type %>)
+        </a>
+      </li>
+    <% end %>
+  </ul>
+</div>
+
+<% if user_signed_in? %>
+  <div class="card">
+    <header>
+      <h2>Host a new party</h2>
+    </header>
+
+    <form action="/insert_party" method="post">
+      <div>
+        <label for="name_field">Name</label>
+        <input type="text" id="name_field" name="name_param">
+      </div>
+
+      <div>
+        <label for="party_type_field">Party type</label>
+        <select id="party_type_field" name="party_type_param">
+          <% Party::PARTY_TYPES.each do |type| %>
+            <option value="<%= type %>"><%= type.humanize %></option>
+          <% end %>
+        </select>
+      </div>
+
+      <div>
+        <label for="date_field">Date</label>
+        <input type="datetime-local" id="date_field" name="date_param">
+      </div>
+
+      <div>
+        <label for="location_field">Location</label>
+        <input type="text" id="location_field" name="location_param">
+      </div>
+
+      <button type="submit">Create party</button>
+    </form>
+  </div>
+<% else %>
+  <p><%= link_to "Sign in", new_user_session_path %> to host a party.</p>
+<% end %>

@@ -23,6 +23,26 @@
   </head>
 
   <body>
+    <nav>
+      <a href="/parties">Parties</a>
+
+      <% if user_signed_in? %>
+        <span>Signed in as <%= current_user.email %></span>
+        <%= button_to "Sign out", destroy_user_session_path, method: :delete %>
+      <% else %>
+        <%= link_to "Sign in", new_user_session_path %>
+        <%= link_to "Sign up", new_user_registration_path %>
+      <% end %>
+    </nav>
+
+    <% if notice %>
+      <p class="notice"><%= notice %></p>
+    <% end %>
+
+    <% if alert %>
+      <p class="alert"><%= alert %></p>
+    <% end %>
+
     <%= yield %>
   </body>
 </html>

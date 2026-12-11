@@ -1,0 +1,15 @@
+<div class="card">
+  <header>
+    <h1>List of all guests</h1>
+  </header>
+
+  <ul>
+    <% @list_of_guests.each do |a_guest| %>
+      <li>
+        <a href="/guests/<%= a_guest.id %>">
+          Guest #<%= a_guest.id %>: <%= a_guest.name %> (<%= a_guest.party.name %>)
+        </a>
+      </li>
+    <% end %>
+  </ul>
+</div>

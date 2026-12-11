@@ -1,0 +1,43 @@
+<nav aria-label="breadcrumb">
+  <ul>
+    <li><a href="/parties/<%= @the_item.party_id %>"><%= @the_item.party.name %></a></li>
+    <li>Item #<%= @the_item.id %></li>
+  </ul>
+</nav>
+
+<div class="card">
+  <header>
+    <h1>Item #<%= @the_item.id %> details</h1>
+  </header>
+
+  <dl>
+    <dt>Name</dt>
+    <dd><%= @the_item.name %></dd>
+
+    <dt>Category</dt>
+    <dd><%= @the_item.category %></dd>
+
+    <dt>Status</dt>
+    <dd><%= @the_item.claimed? ? "Bringing: #{@the_item.guest.name}" : "Unclaimed" %></dd>
+  </dl>
+
+  <form action="/modify_item/<%= @the_item.id %>" method="post">
+    <div>
+      <label for="edit_item_name_field">Name</label>
+      <input type="text" id="edit_item_name_field" name="name_param" value="<%= @the_item.name %>">
+    </div>
+    <div>
+      <label for="edit_item_category_field">Category</label>
+      <select id="edit_item_category_field" name="category_param">
+        <% Item::CATEGORIES.each do |category| %>
+          <option value="<%= category %>" <%= "selected" if @the_item.category == category %>><%= category.humanize %></option>
+        <% end %>
+      </select>
+    </div>
+    <button type="submit">Update item</button>
+  </form>
+
+  <p>
+    <a href="/delete_item/<%= @the_item.id %>" class="btn btn-outline">Delete item</a>
+  </p>
+</div>

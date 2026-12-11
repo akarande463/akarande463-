@@ -1,0 +1,46 @@
+<nav aria-label="breadcrumb">
+  <ul>
+    <li><a href="/parties/<%= @the_guest.party_id %>"><%= @the_guest.party.name %></a></li>
+    <li>Guest #<%= @the_guest.id %></li>
+  </ul>
+</nav>
+
+<div class="card">
+  <header>
+    <h1>Guest #<%= @the_guest.id %> details</h1>
+  </header>
+
+  <dl>
+    <dt>Name</dt>
+    <dd><%= @the_guest.name %></dd>
+
+    <dt>RSVP status</dt>
+    <dd><%= @the_guest.rsvp_status %></dd>
+
+    <dt>Bringing</dt>
+    <dd>
+      <% if @the_guest.items.any? %>
+        <%= @the_guest.items.map(&:name).to_sentence %>
+      <% else %>
+        Nothing claimed yet
+      <% end %>
+    </dd>
+  </dl>
+
+  <form action="/modify_guest/<%= @the_guest.id %>" method="post">
+    <div>
+      <label for="edit_rsvp_field">RSVP status</label>
+      <select id="edit_rsvp_field" name="rsvp_status_param">
+        <% Guest::RSVP_STATUSES.each do |status| %>
+          <option value="<%= status %>" <%= "selected" if @the_guest.rsvp_status == status %>><%= status.humanize %></option>
+        <% end %>
+      </select>
+    </div>
+    <input type="hidden" name="name_param" value="<%= @the_guest.name %>">
+    <button type="submit">Update RSVP</button>
+  </form>
+
+  <p>
+    <a href="/delete_guest/<%= @the_guest.id %>" class="btn btn-outline">Remove guest</a>
+  </p>
+</div>
