@@ -1,0 +1,24 @@
+<header>
+  <h2>✅ Checklist (<%= the_party.claimed_items_count %>/<%= the_party.items.count %> claimed)</h2>
+</header>
+
+<% if the_party.items.any? %>
+  <ul class="plain">
+    <% the_party.items.each do |an_item| %>
+      <li>
+        <a href="/items/<%= an_item.id %>"><%= an_item.emoji %> <%= an_item.name %></a>
+        <% if an_item.claimed? %>
+          <form action="/release_item/<%= an_item.id %>" method="post">
+            <button type="submit" class="badge badge-claimed">✅ <%= an_item.guest.name %> (tap to release)</button>
+          </form>
+        <% else %>
+          <form action="/claim_item/<%= an_item.id %>" method="post">
+            <button type="submit" class="badge badge-unclaimed">🙋 I'll bring this</button>
+          </form>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="empty-state">No checklist items yet &mdash; add the first one below!</p>
+<% end %>

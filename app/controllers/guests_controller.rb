@@ -17,10 +17,25 @@ class GuestsController < ApplicationController
 
     if a_guest.valid?
       a_guest.save
-      redirect_to("/parties/#{a_guest.party_id}", notice: "Guest was added successfully.")
+      session[:guest_ids] ||= {}
+      session[:guest_ids][a_guest.party_id.to_s] = a_guest.id
+      redirect_to("/parties/#{a_guest.party_id}", notice: "Guest was added successfully. You're checked in as #{a_guest.name}!")
     else
       redirect_to("/parties/#{a_guest.party_id}", alert: a_guest.errors.full_messages.to_sentence)
     end
+  end
+
+  def identify
+    the_guest = Guest.where(id: params.fetch("path_id")).at(0)
+    session[:guest_ids] ||= {}
+    session[:guest_ids][the_guest.party_id.to_s] = the_guest.id
+    redirect_to("/parties/#{the_guest.party_id}", notice: "You're checked in as #{the_guest.name}!")
+  end
+
+  def forget
+    party_id = params.fetch("path_id")
+    session[:guest_ids]&.delete(party_id.to_s)
+    redirect_to("/parties/#{party_id}")
   end
 
   def update

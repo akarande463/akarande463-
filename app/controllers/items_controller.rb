@@ -42,4 +42,26 @@ class ItemsController < ApplicationController
     the_item.destroy
     redirect_to("/parties/#{party_id}", notice: "Item was deleted successfully.")
   end
+
+  def claim
+    the_item = Item.where(id: params.fetch("path_id")).at(0)
+    guest_id = session.dig(:guest_ids, the_item.party_id.to_s)
+
+    if guest_id.nil?
+      redirect_to("/parties/#{the_item.party_id}", alert: "Pick who you are first, then claim an item!")
+    elsif the_item.claimed?
+      redirect_to("/parties/#{the_item.party_id}", alert: "Someone already grabbed that one!")
+    else
+      the_item.guest_id = guest_id
+      the_item.save
+      redirect_to("/parties/#{the_item.party_id}", notice: "Added to your list!")
+    end
+  end
+
+  def release
+    the_item = Item.where(id: params.fetch("path_id")).at(0)
+    the_item.guest_id = nil
+    the_item.save
+    redirect_to("/parties/#{the_item.party_id}", notice: "Released back to the list.")
+  end
 end

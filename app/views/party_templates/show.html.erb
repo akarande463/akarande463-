@@ -91,6 +91,25 @@
   </form>
 </div>
 
+<% current_guest_id = session.dig(:guest_ids, @the_party.id.to_s) %>
+<div class="card">
+  <header>
+    <h2>🙋 Who are you?</h2>
+  </header>
+  <% if current_guest_id %>
+    <p>You're checked in as <strong><%= Guest.find_by(id: current_guest_id)&.name %></strong> &mdash; claim what you're bringing below. <a href="/forget_guest/<%= @the_party.id %>">Not you?</a></p>
+  <% elsif @the_party.guests.any? %>
+    <p>Pick your name so you can claim what you're bringing:</p>
+    <div class="chip-row">
+      <% @the_party.guests.each do |a_guest| %>
+        <a class="suggestion-chip" href="/be_guest/<%= a_guest.id %>">👤 <%= a_guest.name %></a>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="empty-state">Add yourself as a guest above, then come back here to claim items.</p>
+  <% end %>
+</div>
+
 <% if @the_party.vibe.blank? && current_user == @the_party.user %>
   <div class="card">
     <header>
@@ -206,26 +225,11 @@
 <% end %>
 
 <div class="card">
-  <header>
-    <h2>✅ Checklist (<%= @the_party.claimed_items_count %>/<%= @the_party.items.count %> claimed)</h2>
-  </header>
+  <%= turbo_stream_from @the_party %>
 
-  <% if @the_party.items.any? %>
-    <ul class="plain">
-      <% @the_party.items.each do |an_item| %>
-        <li>
-          <a href="/items/<%= an_item.id %>"><%= an_item.emoji %> <%= an_item.name %></a>
-          <% if an_item.claimed? %>
-            <span class="badge badge-claimed">✅ <%= an_item.guest.name %></span>
-          <% else %>
-            <span class="badge badge-unclaimed">⏳ Unclaimed</span>
-          <% end %>
-        </li>
-      <% end %>
-    </ul>
-  <% else %>
-    <p class="empty-state">No checklist items yet &mdash; add the first one below!</p>
-  <% end %>
+  <div id="checklist_section">
+    <%= render "party_templates/checklist_section", the_party: @the_party %>
+  </div>
 
   <form action="/insert_item" method="post">
     <input type="hidden" name="party_id_param" value="<%= @the_party.id %>">

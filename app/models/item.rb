@@ -15,11 +15,24 @@ class Item < ApplicationRecord
   validates :name, presence: true
   validates :category, presence: true, inclusion: { in: CATEGORIES }
 
+  after_commit :broadcast_checklist_refresh
+
   def claimed?
     guest_id.present?
   end
 
   def emoji
     CATEGORY_EMOJI.fetch(category, "✨")
+  end
+
+  private
+
+  def broadcast_checklist_refresh
+    broadcast_replace_to(
+      party,
+      target: "checklist_section",
+      partial: "party_templates/checklist_section",
+      locals: { the_party: party }
+    )
   end
 end

@@ -291,7 +291,14 @@ a.suggestion-chip:hover {
   border-radius: var(--radius-pill);
   font-weight: 700;
   font-size: 0.85rem;
+  box-shadow: none;
 }
+button.badge {
+  border: none;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+button.badge:hover { transform: translateY(-1px); }
 .badge-yes { background: #DCFCE7; color: #15803D; }
 .badge-maybe { background: #FEF3C7; color: #B45309; }
 .badge-no { background: #FFE4E6; color: #BE123C; }
