@@ -1,43 +1,46 @@
 <nav aria-label="breadcrumb">
   <ul>
-    <li><a href="/parties/<%= @the_item.party_id %>"><%= @the_item.party.name %></a></li>
-    <li>Item #<%= @the_item.id %></li>
+    <li><a href="/parties/<%= @the_item.party_id %>">← <%= @the_item.party.name %></a></li>
   </ul>
 </nav>
 
 <div class="card">
   <header>
-    <h1>Item #<%= @the_item.id %> details</h1>
+    <h1><%= @the_item.emoji %> <%= @the_item.name %></h1>
   </header>
 
   <dl>
-    <dt>Name</dt>
-    <dd><%= @the_item.name %></dd>
-
     <dt>Category</dt>
-    <dd><%= @the_item.category %></dd>
+    <dd><%= @the_item.emoji %> <%= @the_item.category.humanize %></dd>
 
     <dt>Status</dt>
-    <dd><%= @the_item.claimed? ? "Bringing: #{@the_item.guest.name}" : "Unclaimed" %></dd>
+    <dd>
+      <% if @the_item.claimed? %>
+        <span class="badge badge-claimed">✅ Bringing: <%= @the_item.guest.name %></span>
+      <% else %>
+        <span class="badge badge-unclaimed">⏳ Unclaimed</span>
+      <% end %>
+    </dd>
   </dl>
 
-  <form action="/modify_item/<%= @the_item.id %>" method="post">
+  <form action="/modify_item/<%= @the_item.id %>" method="post" style="margin-top: 20px;">
     <div>
       <label for="edit_item_name_field">Name</label>
       <input type="text" id="edit_item_name_field" name="name_param" value="<%= @the_item.name %>">
     </div>
     <div>
-      <label for="edit_item_category_field">Category</label>
-      <select id="edit_item_category_field" name="category_param">
+      <label>Category</label>
+      <div class="chip-picker">
         <% Item::CATEGORIES.each do |category| %>
-          <option value="<%= category %>" <%= "selected" if @the_item.category == category %>><%= category.humanize %></option>
+          <input type="radio" id="edit_item_category_<%= category %>" name="category_param" value="<%= category %>" <%= "checked" if @the_item.category == category %>>
+          <label for="edit_item_category_<%= category %>"><%= Item::CATEGORY_EMOJI[category] %> <%= category.humanize %></label>
         <% end %>
-      </select>
+      </div>
     </div>
     <button type="submit">Update item</button>
   </form>
 
-  <p>
-    <a href="/delete_item/<%= @the_item.id %>" class="btn btn-outline">Delete item</a>
+  <p style="margin-top: 16px;">
+    <a href="/delete_item/<%= @the_item.id %>" class="btn btn-outline">🗑️ Delete item</a>
   </p>
 </div>

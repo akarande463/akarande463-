@@ -1,15 +1,22 @@
 <div class="card">
   <header>
-    <h1>List of all items</h1>
+    <h1>✅ All checklist items</h1>
   </header>
 
-  <ul>
-    <% @list_of_items.each do |an_item| %>
-      <li>
-        <a href="/items/<%= an_item.id %>">
-          Item #<%= an_item.id %>: <%= an_item.name %> (<%= an_item.category %>) &mdash; <%= an_item.party.name %>
-        </a>
-      </li>
-    <% end %>
-  </ul>
+  <% if @list_of_items.any? %>
+    <ul class="plain">
+      <% @list_of_items.each do |an_item| %>
+        <li>
+          <a href="/items/<%= an_item.id %>"><%= an_item.emoji %> <%= an_item.name %></a>
+          <% if an_item.claimed? %>
+            <span class="badge badge-claimed">✅ <%= an_item.guest.name %></span>
+          <% else %>
+            <span class="badge badge-unclaimed">⏳ Unclaimed</span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="empty-state">No items yet.</p>
+  <% end %>
 </div>

@@ -1,53 +1,71 @@
-<div class="card">
-  <header>
-    <h1>List of all parties</h1>
-  </header>
-
-  <ul>
-    <% @list_of_parties.each do |a_party| %>
-      <li>
-        <a href="/parties/<%= a_party.id %>">
-          Party #<%= a_party.id %>: <%= a_party.name %> (<%= a_party.party_type %>)
-        </a>
-      </li>
-    <% end %>
-  </ul>
+<div class="hero">
+  <h1>🎉 Throw a party people actually help with</h1>
+  <p>Pick a vibe, invite your people, and watch the checklist fill itself in.</p>
 </div>
+
+<% if @list_of_parties.any? %>
+  <div class="party-grid">
+    <% @list_of_parties.each do |a_party| %>
+      <a class="party-tile" href="/parties/<%= a_party.id %>">
+        <div class="emoji"><%= a_party.emoji %></div>
+        <h3><%= a_party.name %></h3>
+        <div class="sub">
+          <%= a_party.party_type.humanize %>
+          &middot;
+          <%= a_party.guests.count %> guest<%= "s" unless a_party.guests.count == 1 %>
+          &middot;
+          <%= a_party.claimed_items_count %>/<%= a_party.items.count %> claimed
+        </div>
+      </a>
+    <% end %>
+  </div>
+<% else %>
+  <div class="card empty-state">
+    <% if user_signed_in? %>
+      🥳 No parties yet &mdash; host your first one below!
+    <% else %>
+      🔐 Sign in to see (or host) your parties.
+    <% end %>
+  </div>
+<% end %>
 
 <% if user_signed_in? %>
   <div class="card">
     <header>
-      <h2>Host a new party</h2>
+      <h2>✨ Host a new party</h2>
     </header>
 
     <form action="/insert_party" method="post">
       <div>
-        <label for="name_field">Name</label>
-        <input type="text" id="name_field" name="name_param">
-      </div>
-
-      <div>
-        <label for="party_type_field">Party type</label>
-        <select id="party_type_field" name="party_type_param">
-          <% Party::PARTY_TYPES.each do |type| %>
-            <option value="<%= type %>"><%= type.humanize %></option>
+        <label>What's the vibe?</label>
+        <div class="chip-picker">
+          <% Party::PARTY_TYPES.each_with_index do |type, index| %>
+            <input type="radio" id="type_<%= type %>" name="party_type_param" value="<%= type %>" <%= "checked" if index == 0 %>>
+            <label for="type_<%= type %>"><%= Party::PARTY_TYPE_EMOJI[type] %> <%= type.humanize %></label>
           <% end %>
-        </select>
+        </div>
       </div>
 
       <div>
-        <label for="date_field">Date</label>
+        <label for="name_field">Party name</label>
+        <input type="text" id="name_field" name="name_param" placeholder="e.g. Friendsgiving 2026">
+      </div>
+
+      <div>
+        <label for="date_field">Date &amp; time</label>
         <input type="datetime-local" id="date_field" name="date_param">
       </div>
 
       <div>
         <label for="location_field">Location</label>
-        <input type="text" id="location_field" name="location_param">
+        <input type="text" id="location_field" name="location_param" placeholder="Where's it happening?">
       </div>
 
-      <button type="submit">Create party</button>
+      <button type="submit">🎊 Create party</button>
     </form>
   </div>
 <% else %>
-  <p><%= link_to "Sign in", new_user_session_path %> to host a party.</p>
+  <div class="card empty-state">
+    <%= link_to "Sign in", new_user_session_path %> or <%= link_to "sign up", new_user_registration_path %> to host your own party.
+  </div>
 <% end %>

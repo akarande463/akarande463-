@@ -1,46 +1,43 @@
 <nav aria-label="breadcrumb">
   <ul>
-    <li><a href="/parties/<%= @the_guest.party_id %>"><%= @the_guest.party.name %></a></li>
-    <li>Guest #<%= @the_guest.id %></li>
+    <li><a href="/parties/<%= @the_guest.party_id %>">← <%= @the_guest.party.name %></a></li>
   </ul>
 </nav>
 
 <div class="card">
   <header>
-    <h1>Guest #<%= @the_guest.id %> details</h1>
+    <h1>👤 <%= @the_guest.name %></h1>
   </header>
 
   <dl>
-    <dt>Name</dt>
-    <dd><%= @the_guest.name %></dd>
-
-    <dt>RSVP status</dt>
-    <dd><%= @the_guest.rsvp_status %></dd>
+    <dt>RSVP</dt>
+    <dd><span class="badge badge-<%= @the_guest.rsvp_status %>"><%= @the_guest.emoji %> <%= @the_guest.rsvp_status&.humanize %></span></dd>
 
     <dt>Bringing</dt>
     <dd>
       <% if @the_guest.items.any? %>
-        <%= @the_guest.items.map(&:name).to_sentence %>
+        <%= @the_guest.items.map { |i| "#{i.emoji} #{i.name}" }.to_sentence %>
       <% else %>
         Nothing claimed yet
       <% end %>
     </dd>
   </dl>
 
-  <form action="/modify_guest/<%= @the_guest.id %>" method="post">
+  <form action="/modify_guest/<%= @the_guest.id %>" method="post" style="margin-top: 20px;">
     <div>
-      <label for="edit_rsvp_field">RSVP status</label>
-      <select id="edit_rsvp_field" name="rsvp_status_param">
+      <label>Update RSVP</label>
+      <div class="chip-picker">
         <% Guest::RSVP_STATUSES.each do |status| %>
-          <option value="<%= status %>" <%= "selected" if @the_guest.rsvp_status == status %>><%= status.humanize %></option>
+          <input type="radio" id="edit_rsvp_<%= status %>" name="rsvp_status_param" value="<%= status %>" <%= "checked" if @the_guest.rsvp_status == status %>>
+          <label for="edit_rsvp_<%= status %>"><%= Guest::RSVP_EMOJI[status] %> <%= status.humanize %></label>
         <% end %>
-      </select>
+      </div>
     </div>
     <input type="hidden" name="name_param" value="<%= @the_guest.name %>">
     <button type="submit">Update RSVP</button>
   </form>
 
-  <p>
-    <a href="/delete_guest/<%= @the_guest.id %>" class="btn btn-outline">Remove guest</a>
+  <p style="margin-top: 16px;">
+    <a href="/delete_guest/<%= @the_guest.id %>" class="btn btn-outline">🗑️ Remove guest</a>
   </p>
 </div>

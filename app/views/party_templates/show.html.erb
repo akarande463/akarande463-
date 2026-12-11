@@ -1,134 +1,133 @@
 <nav aria-label="breadcrumb">
   <ul>
-    <li><a href="/parties">Parties</a></li>
-    <li>Party #<%= @the_party.id %></li>
+    <li><a href="/parties">← All parties</a></li>
   </ul>
 </nav>
 
-<div class="card">
-  <header>
-    <h1>Party #<%= @the_party.id %> details</h1>
-  </header>
-
-  <dl>
-    <dt>Name</dt>
-    <dd><%= @the_party.name %></dd>
-
-    <dt>Party type</dt>
-    <dd><%= @the_party.party_type %></dd>
-
-    <dt>Date</dt>
-    <dd><%= @the_party.date %></dd>
-
-    <dt>Location</dt>
-    <dd><%= @the_party.location %></dd>
-
-    <dt>Invite token (will become a shareable guest link in a later step)</dt>
-    <dd><%= @the_party.invite_token %></dd>
-
-    <dt>Created at</dt>
-    <dd><%= time_ago_in_words(@the_party.created_at) %> ago</dd>
-
-    <dt>Updated at</dt>
-    <dd><%= time_ago_in_words(@the_party.updated_at) %> ago</dd>
-  </dl>
-
-  <% if current_user == @the_party.user %>
-    <p>
-      <a href="/delete_party/<%= @the_party.id %>" class="btn btn-outline">Delete party</a>
-    </p>
-  <% end %>
+<div class="hero">
+  <h1><%= @the_party.emoji %> <%= @the_party.name %></h1>
+  <p>
+    <%= @the_party.party_type.humanize %>
+    <% if @the_party.date %>
+      &middot; <%= @the_party.date.strftime("%A, %b %-d at %-I:%M %p") %>
+    <% end %>
+    <% if @the_party.location.present? %>
+      &middot; 📍 <%= @the_party.location %>
+    <% end %>
+  </p>
 </div>
 
 <% if current_user == @the_party.user %>
   <div class="card">
     <header>
-      <h2>Edit party</h2>
+      <h2>🔗 Invite your guests</h2>
     </header>
+    <p>Share this invite code with guests so they know which party to find (link-based sharing is coming in a later build step):</p>
+    <code><%= @the_party.invite_token %></code>
 
-    <form action="/modify_party/<%= @the_party.id %>" method="post">
-      <div>
-        <label for="edit_name_field">Name</label>
-        <input type="text" id="edit_name_field" name="name_param" value="<%= @the_party.name %>">
-      </div>
+    <details style="margin-top: 16px;">
+      <summary style="cursor: pointer; font-weight: 700; color: var(--purple);">✏️ Edit party details</summary>
+      <form action="/modify_party/<%= @the_party.id %>" method="post" style="margin-top: 16px;">
+        <div>
+          <label>Vibe</label>
+          <div class="chip-picker">
+            <% Party::PARTY_TYPES.each do |type| %>
+              <input type="radio" id="edit_type_<%= type %>" name="party_type_param" value="<%= type %>" <%= "checked" if @the_party.party_type == type %>>
+              <label for="edit_type_<%= type %>"><%= Party::PARTY_TYPE_EMOJI[type] %> <%= type.humanize %></label>
+            <% end %>
+          </div>
+        </div>
 
-      <div>
-        <label for="edit_party_type_field">Party type</label>
-        <select id="edit_party_type_field" name="party_type_param">
-          <% Party::PARTY_TYPES.each do |type| %>
-            <option value="<%= type %>" <%= "selected" if @the_party.party_type == type %>><%= type.humanize %></option>
-          <% end %>
-        </select>
-      </div>
+        <div>
+          <label for="edit_name_field">Name</label>
+          <input type="text" id="edit_name_field" name="name_param" value="<%= @the_party.name %>">
+        </div>
 
-      <div>
-        <label for="edit_date_field">Date</label>
-        <input type="datetime-local" id="edit_date_field" name="date_param" value="<%= @the_party.date %>">
-      </div>
+        <div>
+          <label for="edit_date_field">Date</label>
+          <input type="datetime-local" id="edit_date_field" name="date_param" value="<%= @the_party.date&.strftime("%Y-%m-%dT%H:%M") %>">
+        </div>
 
-      <div>
-        <label for="edit_location_field">Location</label>
-        <input type="text" id="edit_location_field" name="location_param" value="<%= @the_party.location %>">
-      </div>
+        <div>
+          <label for="edit_location_field">Location</label>
+          <input type="text" id="edit_location_field" name="location_param" value="<%= @the_party.location %>">
+        </div>
 
-      <button type="submit">Update party</button>
-    </form>
+        <button type="submit">Update party</button>
+      </form>
+    </details>
+
+    <p style="margin-top: 16px;">
+      <a href="/delete_party/<%= @the_party.id %>" class="btn btn-outline">🗑️ Delete party</a>
+    </p>
   </div>
 <% end %>
 
 <div class="card">
   <header>
-    <h2>Guests</h2>
+    <h2>👯 Guests (<%= @the_party.guests.count %>)</h2>
   </header>
 
-  <ul>
-    <% @the_party.guests.each do |a_guest| %>
-      <li>
-        <a href="/guests/<%= a_guest.id %>"><%= a_guest.name %></a> &mdash; <%= a_guest.rsvp_status %>
-      </li>
-    <% end %>
-  </ul>
+  <% if @the_party.guests.any? %>
+    <ul class="plain">
+      <% @the_party.guests.each do |a_guest| %>
+        <li>
+          <a href="/guests/<%= a_guest.id %>"><%= a_guest.name %></a>
+          <span class="badge badge-<%= a_guest.rsvp_status %>"><%= a_guest.emoji %> <%= a_guest.rsvp_status&.humanize %></span>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="empty-state">No guests yet &mdash; add the first one below!</p>
+  <% end %>
 
   <form action="/insert_guest" method="post">
     <input type="hidden" name="party_id_param" value="<%= @the_party.id %>">
     <div>
-      <label for="guest_name_field">Guest name</label>
-      <input type="text" id="guest_name_field" name="name_param">
+      <label for="guest_name_field">Add a guest</label>
+      <input type="text" id="guest_name_field" name="name_param" placeholder="Guest name">
     </div>
-    <button type="submit">Add guest</button>
+    <button type="submit">➕ Add guest</button>
   </form>
 </div>
 
 <div class="card">
   <header>
-    <h2>Checklist items</h2>
+    <h2>✅ Checklist (<%= @the_party.claimed_items_count %>/<%= @the_party.items.count %> claimed)</h2>
   </header>
 
-  <ul>
-    <% @the_party.items.each do |an_item| %>
-      <li>
-        <a href="/items/<%= an_item.id %>"><%= an_item.name %></a>
-        (<%= an_item.category %>)
-        &mdash;
-        <%= an_item.claimed? ? "Bringing: #{an_item.guest.name}" : "Unclaimed" %>
-      </li>
-    <% end %>
-  </ul>
+  <% if @the_party.items.any? %>
+    <ul class="plain">
+      <% @the_party.items.each do |an_item| %>
+        <li>
+          <a href="/items/<%= an_item.id %>"><%= an_item.emoji %> <%= an_item.name %></a>
+          <% if an_item.claimed? %>
+            <span class="badge badge-claimed">✅ <%= an_item.guest.name %></span>
+          <% else %>
+            <span class="badge badge-unclaimed">⏳ Unclaimed</span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="empty-state">No checklist items yet &mdash; add the first one below!</p>
+  <% end %>
 
   <form action="/insert_item" method="post">
     <input type="hidden" name="party_id_param" value="<%= @the_party.id %>">
     <div>
-      <label for="item_name_field">Item</label>
-      <input type="text" id="item_name_field" name="name_param">
+      <label for="item_name_field">Add an item</label>
+      <input type="text" id="item_name_field" name="name_param" placeholder="e.g. Ice, Speaker, Cups">
     </div>
     <div>
-      <label for="item_category_field">Category</label>
-      <select id="item_category_field" name="category_param">
-        <% Item::CATEGORIES.each do |category| %>
-          <option value="<%= category %>"><%= category.humanize %></option>
+      <label>Category</label>
+      <div class="chip-picker">
+        <% Item::CATEGORIES.each_with_index do |category, index| %>
+          <input type="radio" id="item_category_<%= category %>" name="category_param" value="<%= category %>" <%= "checked" if index == 0 %>>
+          <label for="item_category_<%= category %>"><%= Item::CATEGORY_EMOJI[category] %> <%= category.humanize %></label>
         <% end %>
-      </select>
+      </div>
     </div>
-    <button type="submit">Add item</button>
+    <button type="submit">➕ Add item</button>
   </form>
 </div>

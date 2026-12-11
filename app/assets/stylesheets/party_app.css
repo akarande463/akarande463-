@@ -1,0 +1,316 @@
+/* ---------- Party App theme: bright, bouncy, Partiful-inspired ---------- */
+
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap");
+
+:root {
+  --pink: #FF5E9C;
+  --purple: #8B5CF6;
+  --yellow: #FFD23F;
+  --teal: #2DD4BF;
+  --orange: #FF8A3D;
+  --red: #FF4D4D;
+  --green: #22C55E;
+  --ink: #2A1E3C;
+  --paper: #FFFFFF;
+  --cloud: #F7F3FF;
+
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+  --shadow: 0 10px 30px rgba(139, 92, 246, 0.18);
+}
+
+body {
+  margin: 0;
+  font-family: "Nunito", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 0%, rgba(255, 210, 63, 0.35), transparent 40%),
+    radial-gradient(circle at 90% 10%, rgba(45, 212, 191, 0.3), transparent 45%),
+    linear-gradient(160deg, #FFF0F6 0%, #F4EEFF 45%, #EAF9FF 100%);
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+h1, h2, h3 {
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  letter-spacing: 0.2px;
+}
+
+a {
+  color: var(--purple);
+  text-decoration: none;
+  font-weight: 700;
+}
+a:hover { text-decoration: underline; }
+
+/* ---------- Top nav ---------- */
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 28px;
+  flex-wrap: wrap;
+}
+
+nav a.brand {
+  font-family: "Baloo 2", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--pink), var(--purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+nav .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+nav span.who {
+  font-weight: 700;
+  color: var(--purple);
+  background: var(--paper);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Flash messages ---------- */
+
+p.notice, p.alert {
+  max-width: 900px;
+  margin: 0 auto 16px;
+  padding: 14px 22px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+p.notice { background: #DCFCE7; color: #15803D; }
+p.alert { background: #FFE4E6; color: #BE123C; }
+
+/* ---------- Layout wrapper ---------- */
+
+main, .card {
+  max-width: 900px;
+  margin: 0 auto 24px;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 28px 30px;
+  margin-bottom: 24px;
+}
+
+.card header h1, .card header h2 {
+  margin-top: 0;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  max-width: 900px;
+  margin: 10px auto 30px;
+  padding: 36px 30px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, var(--pink), var(--purple) 60%, var(--teal));
+  color: white;
+  box-shadow: var(--shadow);
+}
+.hero h1 {
+  margin: 0 0 6px;
+  font-size: 2.1rem;
+}
+.hero p {
+  margin: 0;
+  font-weight: 600;
+  opacity: 0.95;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn, button, input[type="submit"] {
+  display: inline-block;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--pink), var(--purple));
+  color: white;
+  box-shadow: 0 6px 16px rgba(255, 94, 156, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.btn:hover, button:hover, input[type="submit"]:hover {
+  transform: translateY(-1px) scale(1.02);
+  text-decoration: none;
+}
+
+.btn-outline {
+  background: var(--paper);
+  color: var(--red);
+  box-shadow: inset 0 0 0 2px var(--red);
+}
+.btn-outline:hover { background: #FFF1F2; }
+
+/* ---------- Forms ---------- */
+
+form div { margin-bottom: 16px; }
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--purple);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="email"],
+input[type="password"],
+textarea,
+select {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--cloud);
+  background: var(--cloud);
+  color: var(--ink);
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--purple);
+  background: var(--paper);
+}
+
+/* ---------- Chip pickers (party type / category radios) ---------- */
+
+.chip-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.chip-picker input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.chip-picker label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--cloud);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.12s ease;
+}
+.chip-picker input[type="radio"]:checked + label {
+  background: linear-gradient(90deg, var(--pink), var(--purple));
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(139, 92, 246, 0.35);
+}
+.chip-picker label:hover { border-color: var(--purple); }
+
+/* ---------- Badges (RSVP / claimed status) ---------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.badge-yes { background: #DCFCE7; color: #15803D; }
+.badge-maybe { background: #FEF3C7; color: #B45309; }
+.badge-no { background: #FFE4E6; color: #BE123C; }
+.badge-invited { background: #E0E7FF; color: #4338CA; }
+.badge-claimed { background: #DCFCE7; color: #15803D; }
+.badge-unclaimed { background: #F1F5F9; color: #64748B; }
+
+/* ---------- Party grid (index page) ---------- */
+
+.party-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+  max-width: 900px;
+  margin: 0 auto 24px;
+}
+
+.party-tile {
+  display: block;
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 22px;
+  color: var(--ink);
+  border: 3px solid transparent;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.party-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--purple);
+  text-decoration: none;
+}
+.party-tile .emoji { font-size: 2.4rem; }
+.party-tile h3 { margin: 10px 0 2px; font-size: 1.15rem; }
+.party-tile .sub { color: #7C7490; font-weight: 600; font-size: 0.9rem; }
+
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  color: #7C7490;
+  font-weight: 600;
+}
+
+/* ---------- Lists in cards (guests / items) ---------- */
+
+ul.plain {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+ul.plain li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--cloud);
+  margin-bottom: 10px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 20px;
+}
+dt { font-weight: 700; color: var(--purple); }
+dd { margin: 0; }

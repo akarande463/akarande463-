@@ -1,6 +1,13 @@
 class Item < ApplicationRecord
   CATEGORIES = %w[food drink supplies other]
 
+  CATEGORY_EMOJI = {
+    "food" => "🍔",
+    "drink" => "🥤",
+    "supplies" => "🧻",
+    "other" => "✨"
+  }.freeze
+
   belongs_to :party
   belongs_to :guest, optional: true
 
@@ -9,5 +16,9 @@ class Item < ApplicationRecord
 
   def claimed?
     guest_id.present?
+  end
+
+  def emoji
+    CATEGORY_EMOJI.fetch(category, "✨")
   end
 end

@@ -1,15 +1,18 @@
 <div class="card">
   <header>
-    <h1>List of all guests</h1>
+    <h1>👯 All guests</h1>
   </header>
 
-  <ul>
-    <% @list_of_guests.each do |a_guest| %>
-      <li>
-        <a href="/guests/<%= a_guest.id %>">
-          Guest #<%= a_guest.id %>: <%= a_guest.name %> (<%= a_guest.party.name %>)
-        </a>
-      </li>
-    <% end %>
-  </ul>
+  <% if @list_of_guests.any? %>
+    <ul class="plain">
+      <% @list_of_guests.each do |a_guest| %>
+        <li>
+          <a href="/guests/<%= a_guest.id %>"><%= a_guest.name %></a>
+          <span class="badge badge-<%= a_guest.rsvp_status %>"><%= a_guest.emoji %> <%= a_guest.party.name %></span>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="empty-state">No guests yet.</p>
+  <% end %>
 </div>

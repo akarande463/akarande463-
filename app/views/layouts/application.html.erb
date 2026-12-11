@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Rails 8 Template" %></title>
+    <title><%= content_for(:title) || "Partyful 🎉" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -24,15 +24,17 @@
 
   <body>
     <nav>
-      <a href="/parties">Parties</a>
+      <a class="brand" href="/parties">🎉 Partyful</a>
 
-      <% if user_signed_in? %>
-        <span>Signed in as <%= current_user.email %></span>
-        <%= button_to "Sign out", destroy_user_session_path, method: :delete %>
-      <% else %>
-        <%= link_to "Sign in", new_user_session_path %>
-        <%= link_to "Sign up", new_user_registration_path %>
-      <% end %>
+      <div class="nav-right">
+        <% if user_signed_in? %>
+          <span class="who">👋 <%= current_user.email %></span>
+          <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "btn btn-outline" %>
+        <% else %>
+          <%= link_to "Sign in", new_user_session_path, class: "btn btn-outline" %>
+          <%= link_to "Sign up", new_user_registration_path, class: "btn" %>
+        <% end %>
+      </div>
     </nav>
 
     <% if notice %>
