@@ -91,6 +91,102 @@
   </form>
 </div>
 
+<% if @the_party.vibe.blank? && current_user == @the_party.user %>
+  <div class="card">
+    <header>
+      <h2>🎨 What's the vibe?</h2>
+    </header>
+    <p>Pick one (or type your own) to unlock decor and menu suggestions.</p>
+
+    <div class="chip-row">
+      <% @the_party.vibe_presets.each do |preset| %>
+        <form action="/modify_party/<%= @the_party.id %>" method="post">
+          <input type="hidden" name="vibe_param" value="<%= preset %>">
+          <button type="submit" class="suggestion-chip">✨ <%= preset %></button>
+        </form>
+      <% end %>
+    </div>
+
+    <form action="/modify_party/<%= @the_party.id %>" method="post">
+      <div>
+        <label for="vibe_field">...or name your own vibe</label>
+        <input type="text" id="vibe_field" name="vibe_param" placeholder="e.g. Christmas Potluck Girlsmas">
+      </div>
+      <button type="submit">Set the vibe</button>
+    </form>
+  </div>
+<% elsif @the_party.vibe.present? %>
+  <div class="card">
+    <header>
+      <h2>🎨 <%= @the_party.vibe %></h2>
+    </header>
+
+    <% if current_user == @the_party.user %>
+      <form action="/modify_party/<%= @the_party.id %>" method="post" style="margin-bottom: 20px;">
+        <input type="hidden" name="vibe_param" value="">
+        <button type="submit" class="btn-outline" style="padding: 6px 14px; font-size: 0.85rem;">🔄 Change vibe</button>
+      </form>
+    <% end %>
+
+    <div class="suggestion-section">
+      <h3>🛍️ Decor to grab</h3>
+      <div class="chip-row">
+        <% @the_party.decor_suggestions.each do |decor| %>
+          <a class="suggestion-chip" href="<%= Party.shopping_search_url(decor) %>" target="_blank" rel="noopener">🛍️ <%= decor %></a>
+          <form action="/insert_item" method="post">
+            <input type="hidden" name="party_id_param" value="<%= @the_party.id %>">
+            <input type="hidden" name="name_param" value="<%= decor %>">
+            <input type="hidden" name="category_param" value="decor">
+            <button type="submit" class="suggestion-chip" title="Add to checklist">➕</button>
+          </form>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="suggestion-section">
+      <h3>🍔 Food people could bring</h3>
+      <div class="chip-row">
+        <% @the_party.food_suggestions.each do |food| %>
+          <form action="/insert_item" method="post">
+            <input type="hidden" name="party_id_param" value="<%= @the_party.id %>">
+            <input type="hidden" name="name_param" value="<%= food %>">
+            <input type="hidden" name="category_param" value="food">
+            <button type="submit" class="suggestion-chip">➕ <%= food %></button>
+          </form>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="suggestion-section">
+      <h3>🥤 Drinks people could bring</h3>
+      <div class="chip-row">
+        <% @the_party.drink_suggestions.each do |drink| %>
+          <form action="/insert_item" method="post">
+            <input type="hidden" name="party_id_param" value="<%= @the_party.id %>">
+            <input type="hidden" name="name_param" value="<%= drink %>">
+            <input type="hidden" name="category_param" value="drink">
+            <button type="submit" class="suggestion-chip">➕ <%= drink %></button>
+          </form>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="suggestion-section">
+      <h3>🧻 Supplies to cover</h3>
+      <div class="chip-row">
+        <% @the_party.supply_suggestions.each do |supply| %>
+          <form action="/insert_item" method="post">
+            <input type="hidden" name="party_id_param" value="<%= @the_party.id %>">
+            <input type="hidden" name="name_param" value="<%= supply %>">
+            <input type="hidden" name="category_param" value="supplies">
+            <button type="submit" class="suggestion-chip">➕ <%= supply %></button>
+          </form>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>
+
 <div class="card">
   <header>
     <h2>✅ Checklist (<%= @the_party.claimed_items_count %>/<%= @the_party.items.count %> claimed)</h2>

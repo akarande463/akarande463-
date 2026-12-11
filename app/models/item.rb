@@ -1,10 +1,11 @@
 class Item < ApplicationRecord
-  CATEGORIES = %w[food drink supplies other]
+  CATEGORIES = %w[food drink supplies decor other]
 
   CATEGORY_EMOJI = {
     "food" => "🍔",
     "drink" => "🥤",
     "supplies" => "🧻",
+    "decor" => "🎀",
     "other" => "✨"
   }.freeze
 

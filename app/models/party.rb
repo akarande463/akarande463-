@@ -8,6 +8,40 @@ class Party < ApplicationRecord
     "other" => "🎉"
   }.freeze
 
+  VIBE_PRESETS = {
+    "potluck" => ["Friendsgiving", "Holiday Potluck", "Girlsmas", "Summer BBQ"],
+    "pregame" => ["Game Day", "Pregame Rager", "Casual Pregame"],
+    "birthday" => ["Milestone Birthday", "Kids Birthday", "Surprise Party"],
+    "other" => ["Game Night", "Movie Night", "Housewarming"]
+  }.freeze
+
+  VIBE_SUGGESTIONS = {
+    "potluck" => {
+      decor: ["String lights", "Buffet table labels", "Disposable tablecloth", "Serving platters"],
+      food: ["Mac and cheese", "Green bean casserole", "Mashed potatoes", "Dinner rolls", "Salad"],
+      drink: ["Sparkling cider", "Hot cocoa", "Mulled wine", "Lemonade"],
+      supplies: ["Paper plates", "Napkins", "Disposable cutlery", "To-go containers"]
+    },
+    "pregame" => {
+      decor: ["String lights", "Bluetooth speaker", "Coasters", "Neon sign"],
+      food: ["Chips and dip", "Charcuterie board", "Pizza rolls", "Wings"],
+      drink: ["Mixers", "Ice", "Red cups", "Seltzer"],
+      supplies: ["Cups", "Napkins", "Bottle opener", "Trash bags"]
+    },
+    "birthday" => {
+      decor: ["Balloons", "Happy birthday banner", "Confetti", "Photo backdrop"],
+      food: ["Birthday cake", "Cupcakes", "Pizza", "Snack platter"],
+      drink: ["Soda", "Juice boxes", "Sparkling cider"],
+      supplies: ["Candles", "Party favors", "Paper plates"]
+    },
+    "other" => {
+      decor: ["String lights", "Tablecloth", "Candles"],
+      food: ["Snack platter", "Finger foods"],
+      drink: ["Soda", "Water", "Juice"],
+      supplies: ["Paper plates", "Napkins", "Cups"]
+    }
+  }.freeze
+
   belongs_to :user
   has_many :guests, dependent: :destroy
   has_many :items, dependent: :destroy
@@ -18,12 +52,36 @@ class Party < ApplicationRecord
 
   before_validation :generate_invite_token, on: :create
 
+  def self.shopping_search_url(query)
+    "https://www.amazon.com/s?k=#{ERB::Util.url_encode(query)}"
+  end
+
   def emoji
     PARTY_TYPE_EMOJI.fetch(party_type, "🎉")
   end
 
   def claimed_items_count
     items.select(&:claimed?).size
+  end
+
+  def vibe_presets
+    VIBE_PRESETS.fetch(party_type, [])
+  end
+
+  def decor_suggestions
+    VIBE_SUGGESTIONS.dig(party_type, :decor) || []
+  end
+
+  def food_suggestions
+    VIBE_SUGGESTIONS.dig(party_type, :food) || []
+  end
+
+  def drink_suggestions
+    VIBE_SUGGESTIONS.dig(party_type, :drink) || []
+  end
+
+  def supply_suggestions
+    VIBE_SUGGESTIONS.dig(party_type, :supplies) || []
   end
 
   private

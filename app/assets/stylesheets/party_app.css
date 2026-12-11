@@ -199,6 +199,52 @@ input:focus, textarea:focus, select:focus {
   background: var(--paper);
 }
 
+/* ---------- Suggestion chips (vibe presets, decor, quick-add) ---------- */
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.chip-row form { display: inline-block; margin: 0; }
+
+.suggestion-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--cloud);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 2px solid transparent;
+  box-shadow: none;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.suggestion-chip:hover {
+  border-color: var(--teal);
+  background: #E6FFFA;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+a.suggestion-chip {
+  background: #FFF4E0;
+}
+a.suggestion-chip:hover {
+  border-color: var(--orange);
+  background: #FFECD1;
+}
+
+.suggestion-section h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: var(--purple);
+}
+
 /* ---------- Chip pickers (party type / category radios) ---------- */
 
 .chip-picker {

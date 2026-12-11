@@ -29,10 +29,11 @@ class PartiesController < ApplicationController
 
   def update
     the_party = Party.where(id: params.fetch("path_id")).at(0)
-    the_party.name = params.fetch("name_param")
-    the_party.party_type = params.fetch("party_type_param")
-    the_party.date = params.fetch("date_param", nil)
-    the_party.location = params.fetch("location_param", nil)
+    the_party.name = params.fetch("name_param", the_party.name)
+    the_party.party_type = params.fetch("party_type_param", the_party.party_type)
+    the_party.date = params.fetch("date_param", the_party.date)
+    the_party.location = params.fetch("location_param", the_party.location)
+    the_party.vibe = params.fetch("vibe_param", the_party.vibe)
 
     if the_party.valid?
       the_party.save
