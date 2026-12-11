@@ -1,6 +1,45 @@
-# rails-8-template
+# 🎉 Hostie
 
-For your AppDev Projects!
+Hosting a party means juggling what to buy, what to cook, who's coming, and
+what they're bringing — usually across three different group chats. Hostie
+is a single page per party that keeps all of it in one place.
+
+## What it does
+
+- **Host a party.** Pick a vibe (potluck, pregame, birthday, or something
+  else), name it, set a date/location.
+- **Track guests.** Add guests and their RSVP status.
+- **Real-time bring-list.** Guests check in (no account needed — just pick
+  or add their name) and claim items off the checklist. Every open browser
+  tab sees claims update live, no refresh needed.
+- **Vibe-based suggestions.** Once a party has a vibe, Hostie surfaces decor
+  to buy (with one-click shopping search links), food/drink/supply ideas you
+  can add to the checklist in one click, Pinterest inspo and recipe links, a
+  Spotify playlist search, and a short list of activity ideas — all scoped
+  to the party type.
+
+## Domain model
+
+```
+User (host account via Devise)
+  └─ has_many Parties
+       ├─ has_many Guests        (name, rsvp_status)
+       └─ has_many Items          (name, category, optional belongs_to Guest once claimed)
+```
+
+## Running it locally
+
+```bash
+bundle install
+bin/rails db:migrate
+bin/rails sample_data   # creates host@example.com / password with a sample party
+bin/server
+```
+
+## Tech
+
+Rails 8, Postgres, Devise (host auth), Turbo Streams + Action Cable (live
+checklist updates — `solid_cable`/async adapter, no extra infra), Propshaft.
 
 ## Deploying
 
