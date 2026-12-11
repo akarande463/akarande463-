@@ -42,6 +42,13 @@ class Party < ApplicationRecord
     }
   }.freeze
 
+  ACTIVITY_IDEAS = {
+    "potluck" => ["Potluck bingo (guess who brought what)", "Recipe swap cards", "Guess-the-dish game"],
+    "pregame" => ["Flip cup", "Kings cup", "Never have I ever", "Playlist takeover countdown"],
+    "birthday" => ["Photo booth / props", "Trivia about the birthday person", "Karaoke"],
+    "other" => ["Icebreaker bingo", "Charades", "Playlist takeover"]
+  }.freeze
+
   belongs_to :user
   has_many :guests, dependent: :destroy
   has_many :items, dependent: :destroy
@@ -54,6 +61,14 @@ class Party < ApplicationRecord
 
   def self.shopping_search_url(query)
     "https://www.amazon.com/s?k=#{ERB::Util.url_encode(query)}"
+  end
+
+  def self.inspo_search_url(query)
+    "https://www.pinterest.com/search/pins/?q=#{ERB::Util.url_encode(query)}"
+  end
+
+  def self.playlist_search_url(query)
+    "https://open.spotify.com/search/#{ERB::Util.url_encode(query)}"
   end
 
   def emoji
@@ -82,6 +97,14 @@ class Party < ApplicationRecord
 
   def supply_suggestions
     VIBE_SUGGESTIONS.dig(party_type, :supplies) || []
+  end
+
+  def activity_ideas
+    ACTIVITY_IDEAS.fetch(party_type, [])
+  end
+
+  def search_phrase
+    [vibe.presence, party_type.humanize, "party"].compact.join(" ")
   end
 
   private

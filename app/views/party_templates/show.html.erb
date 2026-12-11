@@ -184,6 +184,24 @@
         <% end %>
       </div>
     </div>
+
+    <div class="suggestion-section">
+      <h3>🔗 Get inspired</h3>
+      <div class="chip-row">
+        <a class="suggestion-chip" href="<%= Party.inspo_search_url(@the_party.search_phrase + " decor ideas") %>" target="_blank" rel="noopener">📌 Decor inspo on Pinterest</a>
+        <a class="suggestion-chip" href="<%= Party.playlist_search_url(@the_party.search_phrase + " playlist") %>" target="_blank" rel="noopener">🎵 Playlist on Spotify</a>
+        <a class="suggestion-chip" href="<%= Party.inspo_search_url(@the_party.search_phrase + " recipes") %>" target="_blank" rel="noopener">🍽️ Recipe ideas on Pinterest</a>
+      </div>
+    </div>
+
+    <div class="suggestion-section">
+      <h3>🎲 Activity ideas</h3>
+      <ul class="plain">
+        <% @the_party.activity_ideas.each do |activity| %>
+          <li><%= activity %></li>
+        <% end %>
+      </ul>
+    </div>
   </div>
 <% end %>
 
