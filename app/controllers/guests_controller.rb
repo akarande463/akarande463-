@@ -1,10 +1,12 @@
 class GuestsController < ApplicationController
   def index
     @list_of_guests = Guest.order(created_at: :desc)
+    render({ :template => "guest_templates/index" })
   end
 
   def show
     @the_guest = Guest.where(id: params.fetch("path_id")).at(0)
+    render({ :template => "guest_templates/show" })
   end
 
   def create

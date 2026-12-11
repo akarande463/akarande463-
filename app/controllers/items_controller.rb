@@ -1,10 +1,12 @@
 class ItemsController < ApplicationController
   def index
     @list_of_items = Item.order(created_at: :desc)
+    render({ :template => "item_templates/index" })
   end
 
   def show
     @the_item = Item.where(id: params.fetch("path_id")).at(0)
+    render({ :template => "item_templates/show" })
   end
 
   def create

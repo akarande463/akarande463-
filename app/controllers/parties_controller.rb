@@ -3,10 +3,12 @@ class PartiesController < ApplicationController
 
   def index
     @list_of_parties = current_user ? current_user.parties.order(created_at: :desc) : Party.none
+    render({ :template => "party_templates/index" })
   end
 
   def show
     @the_party = Party.where(id: params.fetch("path_id")).at(0)
+    render({ :template => "party_templates/show" })
   end
 
   def create
